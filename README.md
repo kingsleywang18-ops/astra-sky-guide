@@ -1,14 +1,18 @@
 # Astra · 你的天象观测指南
 
-[打开 Astra](https://xingli-night-sky.valiantsnow9.chatgpt.site/) · [下载 main 分支源码](https://github.com/kingsleywang18-ops/astra-sky-guide/archive/refs/heads/main.zip)
+[打开 Astra](https://kingsleywang18-ops.github.io/astra-sky-guide/) · [下载 main 分支源码](https://github.com/kingsleywang18-ops/astra-sky-guide/archive/refs/heads/main.zip)
 
 Astra 将交互式全天星图与 1926—2027 年的天象日历放在同一个静态网站里。可以从今天的天空开始，也可以直接翻到一百年前。
 
 ## 探索星空
 
 - **今日夜空**　拖动时间轴，查看傍晚 18:00 至次日 06:00 的天空。星图中央是天顶，外圈是地平线。打开星名和星座连线，可对照方位、仰角查找天体。
-- **历史日历**　1926—2025 年可按年月查询节气、月相、日月食、代表性彗星和流星雨。试试 [1986 年哈雷彗星回归](https://xingli-night-sky.valiantsnow9.chatgpt.site/#1986-02-09-哈雷彗星)。
-- **观测指南**　2026—2027 年的卡片列出估算的可观测纬度带、观测时段、天气条件与器材。试试 [2026 年土星冲日](https://xingli-night-sky.valiantsnow9.chatgpt.site/#2026-10-04-土星冲日)。
+- **历史日历**　1926—2025 年可按年月查询节气、月相、日月食、代表性彗星和流星雨。试试 [1986 年哈雷彗星回归](https://kingsleywang18-ops.github.io/astra-sky-guide/#1986-02-09-哈雷彗星)。
+- **观测指南**　2026—2027 年的卡片列出估算的可观测纬度带、观测时段、天气条件与器材。试试 [2026 年土星冲日](https://kingsleywang18-ops.github.io/astra-sky-guide/#2026-10-04-土星冲日)。
+
+## 参与协作
+
+从首页点击「关于我们」即可进入本仓库。欢迎通过 [Issues](https://github.com/kingsleywang18-ops/astra-sky-guide/issues) 报告问题或提出建议，也可以提交 Pull Request。纠正天象记录时，请附上日期、天象名称和可核查的资料链接。
 
 ## 本地运行
 
@@ -26,7 +30,7 @@ python -m http.server 8000 --bind 127.0.0.1
 
 在 `main` 分支的最新源码基础上修改文件。提交前，分别检查定位授权和香港默认位置下的星图，再打开一张历史卡片和一张观测指南卡片。
 
-部署时将根目录的 `index.html`、`catalog.js` 和整个 `photos/` 文件夹一同发布，保留相对路径。浏览器定位需要 HTTPS 或本地回环地址。当前线上站点由 OpenAI Sites 托管，更新 GitHub 后还需单独发布网站。
+GitHub Pages 从 `main` 分支的根目录自动发布网站。更改合入后，可在 [GitHub Actions](https://github.com/kingsleywang18-ops/astra-sky-guide/actions) 查看部署进度。请保留 `index.html`、`catalog.js` 和 `photos/` 的相对路径。浏览器定位需要 HTTPS 或本地回环地址。
 
 ## 工程结构
 
