@@ -1,6 +1,6 @@
 # Astra · 你的天象观测指南
 
-[打开 Astra](https://xingli-night-sky.valiantsnow9.chatgpt.site/) · [下载工程压缩包](https://github.com/kingsleywang18-ops/astra-sky-guide/raw/refs/heads/main/astra-sky-guide.zip)
+[打开 Astra](https://xingli-night-sky.valiantsnow9.chatgpt.site/) · [下载 main 分支源码](https://github.com/kingsleywang18-ops/astra-sky-guide/archive/refs/heads/main.zip)
 
 Astra 将交互式全天星图与 1926—2027 年的天象日历放在同一个静态网站里。可以从今天的天空开始，也可以直接翻到一百年前。
 
@@ -12,21 +12,30 @@ Astra 将交互式全天星图与 1926—2027 年的天象日历放在同一个�
 
 ## 本地运行
 
-下载并解压 `astra-sky-guide.zip`，进入含有 `dist` 的目录。在已安装 Python 3 的电脑上运行以下命令。
+使用 Git 克隆仓库，或下载上方的源码包并解压。项目使用原生 HTML、CSS 和 JavaScript，可直接在仓库根目录启动静态服务器。
 
 ```sh
-python -m http.server 8000 --directory dist --bind 127.0.0.1
+git clone https://github.com/kingsleywang18-ops/astra-sky-guide.git
+cd astra-sky-guide
+python -m http.server 8000 --bind 127.0.0.1
 ```
 
-在浏览器中打开 <http://127.0.0.1:8000/>。部署到静态网站时，将 `dist` 设为网站根目录，保留内部相对路径，并启用 HTTPS 以支持浏览器定位。
+使用下载包时，在解压后的目录运行最后一行即可。访问 [本地预览](http://127.0.0.1:8000/) 查看首页。
+
+## 更新与部署
+
+在 `main` 分支的最新源码基础上修改文件。提交前，分别检查定位授权和香港默认位置下的星图，再打开一张历史卡片和一张观测指南卡片。
+
+部署时将根目录的 `index.html`、`catalog.js` 和整个 `photos/` 文件夹一同发布，保留相对路径。浏览器定位需要 HTTPS 或本地回环地址。当前线上站点由 OpenAI Sites 托管，更新 GitHub 后还需单独发布网站。
 
 ## 工程结构
 
 | 路径 | 内容 |
 | --- | --- |
-| `dist/index.html` | HTML、CSS、JavaScript、天象记录、时间换算和 Canvas 星图绘制 |
-| `dist/catalog.js` | 恒星、星座连线等星图数据 |
-| `dist/photos/` | 首页星空、银河底图及部分天象照片 |
+| `index.html` | HTML、CSS、JavaScript、天象记录、时间换算和 Canvas 星图绘制 |
+| `catalog.js` | 恒星、星座连线等星图数据 |
+| `photos/` | 首页星空、银河底图及部分天象照片 |
+| `astra-sky-guide.zip` | 首次导入的工程快照，保留原有 dist 目录结构。最新版本请使用 main 分支源码。 |
 
 浏览器获得授权后，在本机用经纬度确定时区，计算天体位置和观测窗口。拒绝或无法定位时采用香港参考位置。日历按香港日期编排，历史记录在各时区一致。部分实拍照片需要联网加载。星图模拟天体的几何位置，实际能见度还受天气、地形和光污染影响。
 
