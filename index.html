@@ -43,15 +43,37 @@ body{font-size:16px}
 .card .label{font-weight:500}.card .source{margin-top:18px}.card .meta+.field{margin-top:20px}.photoView{background:#050912;padding:0 0 19px}.photoView img{width:100%;max-height:66dvh;object-fit:contain;display:block}
 .photoView .caption,.photoView .spread{margin:16px 22px 0}.photoView h2{font-size:18px}.photoView .spread button{white-space:nowrap;color:var(--gold)}
 dialog:has(.photoView){width:min(860px,95vw)}
-dialog:has(.starview){width:min(945px,95vw);border-color:#9bc2ff49;background:radial-gradient(ellipse at 24% 45%,#15284c,#091325 68%);max-height:95dvh}
+dialog:has(.starview){width:min(1090px,97vw);border-color:#9bc2ff49;background:radial-gradient(ellipse at 24% 45%,#15284c,#091325 68%);max-height:95dvh}
 dialog:has(.starview) h2{font-size:24px;margin-bottom:6px}dialog:has(.starview) .pad{padding-bottom:20px}
 .skytop{display:flex;align-items:center;gap:20px;flex-wrap:wrap;color:#c6d6ee;font-size:14px}#cloudRow:not([hidden]){display:flex;gap:3px 12px;line-height:1.6;margin-top:5px;justify-content:flex-start;text-wrap:pretty}
 #cloudRow strong{color:var(--gold);font-weight:500}
 #cloudRow a{font-size:12px;color:#b6c9e7;text-underline-offset:3px}
 .skytop #moment{color:var(--gold);font-variant-numeric:tabular-nums}
 .starview{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:20px;align-items:center}
-.skyframe{max-height:calc(94dvh - 124px);margin:auto;display:flex;justify-content:center;align-items:center}
-#wheel{display:block;width:100%;max-height:calc(94dvh - 124px);object-fit:contain;aspect-ratio:1}
+.skyframe{position:relative;width:min(100%,max(510px,calc(96dvh - 124px)));aspect-ratio:1;margin:auto}
+#wheel{display:block;width:100%;height:100%}
+#pins{position:absolute;inset:0;pointer-events:none}
+#pins button{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;pointer-events:auto;background:transparent;touch-action:manipulation}
+#pins button:after{content:"";width:15px;height:15px;border-radius:50%;border:1px solid #ffe0a48f;transition:.16s}
+#pins button:is(:hover,:focus-visible,[aria-pressed=true]):after{width:21px;height:21px;border-color:var(--gold);box-shadow:0 0 12px #ffca7559,inset 0 0 9px #ffd78555}
+.starRead{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:4px 14px;min-height:42px;border-block:1px solid #91baf129;color:#bfd0ea;font-size:14px;font-variant-numeric:tabular-nums}
+.starRead b{color:var(--gold);font-weight:500}
+.starRead small{font-size:12px;color:#acbedb}
+.starSources{text-align:center;font-size:11px;line-height:1.6;margin-top:6px;color:#d5e6ff99}
+.starSources a{text-decoration:none;color:inherit;white-space:nowrap}
+.starSources a:hover{text-decoration:underline}
+@media(max-width:760px){.starRead{font-size:13px;gap:3px 9px;padding:6px 0}.starSources{margin:5px auto 13px}#pins button:after{width:12px;height:12px}}
+@media(min-width:761px){
+ dialog:has(.starview) .pad{padding:16px 22px}
+ .starRead{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:4px 10px;padding:10px 0;margin-bottom:8px;min-height:65px}
+ .starRead b{font-size:18px}
+ .starRead :nth-child(even){text-align:right}
+ .starRead:not(:has(b)){grid-template-columns:1fr;text-align:center}
+ .starRead:not(:has(b)) small{text-align:center}
+ .side{align-self:center}
+}
+@media(max-width:760px){.starSources{font-size:10px;margin:5px 0 8px}}
+@media(max-width:560px){#dlg:has(.starview){width:97vw;max-width:97vw}#dlg:has(.starview) .pad{padding:15px}#dlg .skyframe{width:calc(100% + 24px);margin:0 -12px}}
 .side{padding:0 5px 0 10px}.side h3{font-size:16px;margin:10px 0 8px}.side .spread{gap:0}.toNow{font-size:14px;color:var(--gold)}
 .side input[type=range]{display:block;width:100%;margin:12px 0 1px;accent-color:var(--gold);cursor:pointer}
 .side .sub{font-size:13px}.side label{font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}.side input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;margin:0}.switches{display:flex;gap:24px;padding:15px 0 21px;border-bottom:1px solid var(--line);margin-bottom:20px}
@@ -59,7 +81,7 @@ dialog:has(.starview) h2{font-size:24px;margin-bottom:6px}dialog:has(.starview) 
 .object b{width:40%;color:#eff5fc;font-weight:500}.object span:last-child{min-width:75px;text-align:right}
 .skyhint{border-top:1px solid var(--line);padding-top:14px;margin:16px 0}.skyref{display:flex;gap:15px;flex-wrap:wrap;font-size:14px}.skyref .info{color:#a9d7ff;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1060px){.chip{font-size:13px}.starview{grid-template-columns:minmax(0,1fr) 236px}}
-@media(max-width:760px){.chip{font-size:12px}.art.realphoto{margin:0 -23px;height:204px}.starview{display:block}.skyframe{max-width:490px;max-height:none}#wheel{max-height:none}.side{padding:0}.skytop{gap:12px;font-size:13px}.side .spread h3{font-size:15px}.starview .switches{padding:12px 0}.starview{margin-top:5px}dialog:has(.starview) .pad{padding:18px}.skyframe{margin:0 auto}.pad:has(.starview)>h2{margin-right:37px}#objects{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.object{font-size:13px;gap:4px}.object span:last-child{min-width:0}.object b{width:auto}.skyhint{margin-top:12px}}
+@media(max-width:760px){.chip{font-size:12px}.art.realphoto{margin:0 -23px;height:204px}.starview{display:block}.skyframe{max-width:640px;max-height:none}#wheel{max-height:none}.side{padding:0}.skytop{gap:12px;font-size:13px}.side .spread h3{font-size:15px}.starview .switches{padding:12px 0}.starview{margin-top:5px}dialog:has(.starview) .pad{padding:18px}.skyframe{margin:0 auto}.pad:has(.starview)>h2{margin-right:37px}#objects{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}.object{font-size:13px;gap:4px}.object span:last-child{min-width:0}.object b{width:auto}.skyhint{margin-top:12px}}
 @media(max-width:560px){.chip{font-size:12px;padding:4px 1px;word-break:break-all}.card .source{font-size:14px}.day{padding-left:1px;padding-right:1px}.side #objects{display:block}.skyframe{width:calc(100% + 16px);margin:0 -8px}.card.past h2{margin:18px 0 12px}}
 @media(max-width:420px){.chip{font-size:12px;text-wrap:balance;line-height:1.32;max-width:100%}.day{min-height:92px}.skytop{gap:6px;justify-content:space-between;font-size:12px}}
 
@@ -946,7 +968,7 @@ pan.src=pic.eso
 window.addEventListener('resize',()=>{clearTimeout(timeout);timeout=setTimeout(project,160)})
 const RAD=Math.PI/180,phi=22.31*RAD
 const starVec=([a,d])=>[Math.cos(d*RAD)*Math.cos(a*RAD),Math.cos(d*RAD)*Math.sin(a*RAD),Math.sin(d*RAD)]
-const stars=atlas.stars.map(([a,d,m,b,n])=>[starVec([a,d]),m,b,n])
+const stars=atlas.stars.map(([a,d,m,b,n])=>[starVec([a,d]),m,b,a===37.9545&&d===89.2641?"北极星":n])
 const links=atlas.lines.map(([name,a,d,rank,ar])=>[name,starVec([a,d]),rank,ar.map(seg=>seg.map(starVec))])
 const cloudTTL=30*60*1000, cloudRequests=new Map()
 function cloudAdvice(n){
@@ -1026,8 +1048,9 @@ function night(){
  }
  box('今日夜空',`<div class="skytop"><span>${label}</span><span id="moment"></span></div>
  <div class="skytop" id="cloudRow" role="status" hidden></div>
- <div class="starview"><div class="skyframe"><canvas id="wheel" width="1320" height="1320" role="img" aria-label="${site?"当地":"香港"}全天星图，北在上、东在左，中心为天顶"></canvas></div>
- <section class="side"><div class="spread"><h3>观测时间</h3><button class="toNow" id="toNow">${hour>=6&&hour<18?'回到 21:00':'回到此刻'}</button></div>
+ <div class="starview"><div style="min-width:0"><div class="skyframe"><canvas id="wheel" width="1320" height="1320" role="img" aria-label="${site?"当地":"香港"}全天星图，北在上、东在左，中心为天顶"></canvas><div id="pins" role="group" aria-label="亮星"></div></div>
+ <div class="starSources"><a href="https://www.hko.gov.hk/tc/gts/astronomy/astro_portal.html" target="_blank" rel="noopener">香港天文台</a> · <a href="https://hk.space.museum/sc/web/spm/resources/teachers-corner/constellations-and-myths/glossary-of-bright-stars.html" target="_blank" rel="noopener">香港太空馆</a> · <a href="https://archive.eso.org/ASTROM/hipcol_desc.html" target="_blank" rel="noopener">ESO / HIP</a> · <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">D3-Celestial</a></div></div>
+ <section class="side"><div class="starRead" id="starRead" role="status"></div><div class="spread"><h3>观测时间</h3><button class="toNow" id="toNow">${hour>=6&&hour<18?'回到 21:00':'回到此刻'}</button></div>
  <input id="slider" type="range" min="0" max="${duration}" step="1" value="${initialValue}" aria-label="从今天傍晚到明天清晨，按分钟调整">
  <div class="spread sub"><span>18:00</span><span>${duration===720?"00:00":"时钟切换"}</span><span>06:00</span></div>
  <div class="switches"><label><input type="checkbox" checked id="linesOn">星座连线</label><label><input type="checkbox" checked id="namesOn">星名</label></div>
@@ -1039,8 +1062,51 @@ function night(){
  let range=$('#slider'),draw=()=>skyAt(start+Number(range.value)*60000,site)
  range.oninput=draw;$('#linesOn').onchange=draw;$('#namesOn').onchange=draw
  $('#toNow').onclick=()=>{range.value=currentValue();draw()}
- $('#skyHelp').onclick=()=>{box('如何读这张星图',`<p class="note">${site?"星图按定位经纬度和当地时间计算，时区为 "+site.zone+"。":"星图按香港时间计算。"}仰望天空时东在左侧、西在右侧，圆心是头顶正上方。星点的大小表示相对亮度，线条用来辨认星座。拖动时间可查看 18:00 至次日 06:00 的星空。</p><h3>当前云量</h3><p class="note">云量是 Open-Meteo 估算的当前天空覆盖比例，不随星图时间轴变化。星等数字越小，天体越亮。提示仅供夜间选星参考，云层厚度、月光与光污染都会影响实际能见度。</p><h3>为什么相机里会出现白色圆盘？</h3><p class="note">全天相机用鱼眼镜头把整个天空投到圆形画面里，圆周是地平线。云层散射月光或城市灯光，可能让大范围的天空在曝光后呈白色。照片的亮度受到天气和相机设置影响。</p><h3>星图数据</h3><p class="note">恒星、星座连线和星名取自 ${link('https://github.com/ofrohn/d3-celestial','D3-Celestial')}。月亮和行星位置取自 ${link(ae,'Astronomy Engine')} ${site?"根据观测位置和所选时刻计算的地平位置。":"计算的香港星历，按时间插值。"}星图为近似位置，未模拟天气、地形和光污染。银河底图来自 ${link(eso,'ESO / S. Brunier')}。</p><div class="source"><button class="primary" id="backToMap">返回星图</button></div>`);$('#backToMap').onclick=night}
+ $('#skyHelp').onclick=()=>{box('如何读这张星图',`<p class="note">${site?"星图按定位经纬度和当地时间计算，时区为 "+site.zone+"。":"星图按香港时间计算。"}仰望天空时东在左侧、西在右侧，圆心是头顶正上方。点选带光圈的亮星查看星座、视星等与 HIP 编号。星点的大小表示相对亮度，线条用来辨认星座。拖动时间可查看 18:00 至次日 06:00 的星空。</p><h3>当前云量</h3><p class="note">云量是 Open-Meteo 估算的当前天空覆盖比例，不随星图时间轴变化。星等数字越小，天体越亮。提示仅供夜间选星参考，云层厚度、月光与光污染都会影响实际能见度。</p><h3>为什么相机里会出现白色圆盘？</h3><p class="note">全天相机用鱼眼镜头把整个天空投到圆形画面里，圆周是地平线。云层散射月光或城市灯光，可能让大范围的天空在曝光后呈白色。照片的亮度受到天气和相机设置影响。</p><h3>星图数据</h3><p class="note">恒星、星座连线和星名取自 ${link('https://github.com/ofrohn/d3-celestial','D3-Celestial')}。月亮和行星位置取自 ${link(ae,'Astronomy Engine')} ${site?"根据观测位置和所选时刻计算的地平位置。":"计算的香港星历，按时间插值。"}星图为近似位置，未模拟天气、地形和光污染。银河底图来自 ${link(eso,'ESO / S. Brunier')}。</p><div class="source"><button class="primary" id="backToMap">返回星图</button></div>`);$('#backToMap').onclick=night}
  draw()
+}
+// HIP identifiers matched to the original D3-Celestial catalog coordinates.
+const featured={
+ 水委一:[7588,'波江座'],北极星:[11767,'小熊座'],毕宿五:[21421,'金牛座'],
+ 参宿七:[24436,'猎户座'],五车二:[24608,'御夫座'],参宿四:[27989,'猎户座'],
+ 老人:[30438,'船底座'],天狼:[32349,'大犬座'],北河二:[36850,'双子座'],
+ 南河三:[37279,'小犬座'],北河三:[37826,'双子座'],轩辕十四:[49669,'狮子座'],
+ 天枢:[54061,'大熊座'],十字架二:[60718,'南十字座'],十字架三:[62434,'南十字座'],
+ 玉衡:[62956,'大熊座'],角宿一:[65474,'室女座'],马腹一:[68702,'半人马座'],
+ 大角:[69673,'牧夫座'],南门二:[71683,'半人马座'],心宿二:[80763,'天蝎座'],
+ 织女一:[91262,'天琴座'],河鼓二:[97649,'天鹰座'],天津四:[102098,'天鹅座'],北落师门:[113368,'南鱼座']
+}
+function starButtons(bright){
+ const pins=$('#pins'),info=$('#starRead'),targets=[]
+ const scale=$('#wheel').clientWidth/660
+ let selected=pins.querySelector('[aria-pressed=true]')?.dataset.name
+ function select(name){
+   selected=name
+   for(const btn of pins.children)btn.setAttribute('aria-pressed',String(btn.dataset.name===name))
+   const star=targets.find(([n])=>n===name)
+   if(!star){info.innerHTML='<span>点选光圈查看亮星</span><small>星等数字越小越亮</small>';return}
+   const [hip,group]=featured[name]
+   info.innerHTML='<b>'+name+'</b><span>'+group+'</span><span>视星等 '+star[3].toFixed(2).replace('-','−')+'</span><small>HIP '+hip+'</small>'
+ }
+ const frag=document.createDocumentFragment()
+ for(const star of bright){
+   const [n,x,y]=star
+   if(!featured[n]||targets.some(([,a,b])=>Math.hypot(a-x,b-y)*scale<26))continue
+   targets.push(star)
+   const btn=document.createElement('button')
+   btn.dataset.name=n
+   btn.setAttribute('aria-label',n+'，查看视星等与编号')
+   btn.setAttribute('aria-controls','starRead')
+   btn.style.left=(50+x/6.6)+'%'
+   btn.style.top=(50+y/6.6)+'%'
+   btn.onclick=()=>select(selected===n?null:n)
+   frag.append(btn)
+   if(targets.length===(scale<.70?8:13))break
+ }
+ pins.replaceChildren(frag)
+ select(selected)
+ $('#wheel').onclick=()=>select(null)
+ return targets
 }
 function skyAt(ms,site){
  const utcOffset=site?site.offsetAt(ms):8
@@ -1149,7 +1215,9 @@ function skyAt(ms,site){
   ctx.shadowColor='#fbd9a2';ctx.shadowBlur=14;circle(x,y,i===0?5:3,'#ffdb96');ctx.shadowBlur=0;circle(x,y,i===0?8:6,'#ffe0a7b8',true)
   write(name,x,y,15,'#ffdc98',[[0,-20],[0,21],[26,1],[-26,1]])
  }
- if(show)for(let [n,x,y,m] of bright.slice(0,small?6:12))write(n,x,y,13,'#fff1ce',[[0,15],[0,-14],[30,0],[-30,0]])
+ const targets=starButtons(bright)
+ for(const [,x,y] of targets)taken.push([x,y,small?14:9,small?14:9])
+ if(show)for(let [n,x,y] of targets)write(n,x,y,13,'#fff1ce',[[0,23],[0,-23],[46,0],[-46,0]])
  if(on)for(let [n,x,y,rank] of segments.sort((a,b)=>a[3]-b[3]))if(!small||rank===1)write(n,x,y,rank===1?15:13,'#9fc8ff',[[0,0],[0,-17],[0,17],[22,0],[-22,0]])
  ctx.restore();ctx.lineWidth=1;circle(0,0,r,'#8eb7e1a8',true);circle(0,0,r+9,'#8eb7e136',true)
  for(let i=0;i<72;i++){
