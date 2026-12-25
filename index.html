@@ -45,7 +45,10 @@ body{font-size:16px}
 dialog:has(.photoView){width:min(860px,95vw)}
 dialog:has(.starview){width:min(945px,95vw);border-color:#9bc2ff49;background:radial-gradient(ellipse at 24% 45%,#15284c,#091325 68%);max-height:95dvh}
 dialog:has(.starview) h2{font-size:24px;margin-bottom:6px}dialog:has(.starview) .pad{padding-bottom:20px}
-.skytop{display:flex;align-items:center;gap:20px;flex-wrap:wrap;color:#c6d6ee;font-size:14px}.skytop #moment{color:var(--gold);font-variant-numeric:tabular-nums}
+.skytop{display:flex;align-items:center;gap:20px;flex-wrap:wrap;color:#c6d6ee;font-size:14px}#cloudRow:not([hidden]){display:flex;gap:3px 12px;line-height:1.6;margin-top:5px;justify-content:flex-start;text-wrap:pretty}
+#cloudRow strong{color:var(--gold);font-weight:500}
+#cloudRow a{font-size:12px;color:#b6c9e7;text-underline-offset:3px}
+.skytop #moment{color:var(--gold);font-variant-numeric:tabular-nums}
 .starview{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:20px;align-items:center}
 .skyframe{max-height:calc(94dvh - 124px);margin:auto;display:flex;justify-content:center;align-items:center}
 #wheel{display:block;width:100%;max-height:calc(94dvh - 124px);object-fit:contain;aspect-ratio:1}
@@ -885,7 +888,7 @@ function card(e){
  $('#more').onclick=about
 }
 function about(){
- box('数据说明',`<p class="note">1926–2025 年优先采用香港天文台、格林尼治皇家博物馆和日本国立天文台的公开记录。历表列出二十四节气和农历月首（朔），2019 年起补充四种月相与节气时刻。全球日月食按整体类型和食甚日归档。缺项采用 NASA 戈达德中心食典，按表中 ΔT 将食甚力学时换为世界时，再加 8 小时，显示到分钟。流星雨和彗星采用来源所列日期，极大期参考日与实际爆发记录分别标注。每月的常年流星雨提示仅供了解活动季节，不计入年度统计。</p><h3>2026–2027 年观测指南</h3><p class="note"> 纬度带按全球范围估算。日历日期和方位按香港（UTC+8）标注。授权定位后，时段按当地日期、时区与夏令时显示。根据预先整理的各地天文台资料推算，缺项采用美国海军天文台月相、日本国立天文台行星表或原日历事件时刻。按当地天体高度与暮光每 1 至 5 分钟采样，月食外优先显示约两小时内的适宜时段。按可看时段结束时间区分已发生和预报。已发生指天象已过，不代表有人成功目击。</p><h3>收录范围</h3><p class="sub">以香港天文台年历为主，精选晴夜可从地面观测的月相、伴月、流星雨、行星与月食。排除通常看不见的新月、香港不可见的食象和难辨的极浅半影食。每项天象分别计数，同一天可有多项。</p><div class="source">${link(hko(2026),'2026 年历')}${link(hko(2027),'2027 年历')}${link(taipei,'台北市立天文馆')}${link(imo,'国际流星组织')}</div><h3>全球可观测纬度带</h3><p class="sub">纬度带表示在相应时段内，每个列入的纬度至少有一处经度满足下列条件。它不保证同纬度的每个地点都能看到，也不表示带外绝对不可见。估算未计地形、折射、天气、月光及光污染。</p><p class="sub">月食按食甚时刻计算。其他天象以香港参考时段的中点为中心，前后各取 12 小时，每 15 分钟按经纬度各 1° 取样，计入月球视差。边界取整度，仅作选址参考。</p><p class="sub">月相、月食与行星要求目标高度至少 5°，太阳低于地平线 6°。伴月要求两者高度至少 10°、相距不超过 6°，太阳低于地平线 8°。流星雨采用国际流星组织列出的极大期近似辐射点，要求其高度至少 10°，太阳低于地平线 12°。这些是本站估算采用的条件。</p><div class="source">${link(ae,'Astronomy Engine')}${link('https://www.imo.net/files/meteor-shower/cal2026.pdf#page=25','国际流星组织 · 辐射点')}${link('https://eclipse.gsfc.nasa.gov/OH/OH2026.html','NASA · 2026 月食')}${link('https://eclipse.gsfc.nasa.gov/OH/OH2027.html','NASA · 2027 月食')}</div><h3>天气要求</h3><p class="sub">天气要求是适宜观测的条件，不代表历史实况或未来预报。方位提示以香港为例，出发前请查看当地云量和能见度。</p><div class="source">${link(weatherPortal,'天文观测天气资讯')}${link('https://hk.space.museum/tc/web/spm/resources/observation-skills.html','香港太空馆 · 观测技巧')}</div><h3>观测建议</h3><p class="sub">香港参考时段依据年历、暮光和天体高度整理，不是观测站的实测记录。伴月采用 ${link(ae,'Astronomy Engine')} 每 15 分钟推算，筛选太阳低于地平线 8°、两星体高度超过 10°、最近角距约 5.5° 以内的相遇，列出间距不超过 6° 的近邻时段。流星雨日期按极大日或邻近观测夜列出，月光和光污染会影响可见数量。</p><h3>今日夜空与照片</h3><p class="sub">日历背景由 ${link(eso,'ESO / S. Brunier')} 全天照片（${license('by/4.0')}）按香港当晚 21:00 的银河方位选景、投影和调色。点击“今日夜空”可查看基于 ${link('https://github.com/ofrohn/d3-celestial','D3-Celestial')} 星表计算的全天星图。实际云况请看${link('https://www.hko.gov.hk/tc/gts/astronomy/site_all.htm','香港天文台全天影像')}。</p><p class="note">历史照片按天象和日期逐项核对，拍摄地及当地日期见图片说明。香港时区与拍摄地可能不同。部分图片需联网从摄影者的展示页面载入，无法显示时可点开原始拍摄记录。未能核实当次实拍的条目不配图。</p>`)
+ box('数据说明',`<p class="note">1926–2025 年优先采用香港天文台、格林尼治皇家博物馆和日本国立天文台的公开记录。历表列出二十四节气和农历月首（朔），2019 年起补充四种月相与节气时刻。全球日月食按整体类型和食甚日归档。缺项采用 NASA 戈达德中心食典，按表中 ΔT 将食甚力学时换为世界时，再加 8 小时，显示到分钟。流星雨和彗星采用来源所列日期，极大期参考日与实际爆发记录分别标注。每月的常年流星雨提示仅供了解活动季节，不计入年度统计。</p><h3>2026–2027 年观测指南</h3><p class="note"> 纬度带按全球范围估算。日历日期和方位按香港（UTC+8）标注。授权定位后，时段按当地日期、时区与夏令时显示。根据预先整理的各地天文台资料推算，缺项采用美国海军天文台月相、日本国立天文台行星表或原日历事件时刻。按当地天体高度与暮光每 1 至 5 分钟采样，月食外优先显示约两小时内的适宜时段。按可看时段结束时间区分已发生和预报。已发生指天象已过，不代表有人成功目击。</p><h3>收录范围</h3><p class="sub">以香港天文台年历为主，精选晴夜可从地面观测的月相、伴月、流星雨、行星与月食。排除通常看不见的新月、香港不可见的食象和难辨的极浅半影食。每项天象分别计数，同一天可有多项。</p><div class="source">${link(hko(2026),'2026 年历')}${link(hko(2027),'2027 年历')}${link(taipei,'台北市立天文馆')}${link(imo,'国际流星组织')}</div><h3>全球可观测纬度带</h3><p class="sub">纬度带表示在相应时段内，每个列入的纬度至少有一处经度满足下列条件。它不保证同纬度的每个地点都能看到，也不表示带外绝对不可见。估算未计地形、折射、天气、月光及光污染。</p><p class="sub">月食按食甚时刻计算。其他天象以香港参考时段的中点为中心，前后各取 12 小时，每 15 分钟按经纬度各 1° 取样，计入月球视差。边界取整度，仅作选址参考。</p><p class="sub">月相、月食与行星要求目标高度至少 5°，太阳低于地平线 6°。伴月要求两者高度至少 10°、相距不超过 6°，太阳低于地平线 8°。流星雨采用国际流星组织列出的极大期近似辐射点，要求其高度至少 10°，太阳低于地平线 12°。这些是本站估算采用的条件。</p><div class="source">${link(ae,'Astronomy Engine')}${link('https://www.imo.net/files/meteor-shower/cal2026.pdf#page=25','国际流星组织 · 辐射点')}${link('https://eclipse.gsfc.nasa.gov/OH/OH2026.html','NASA · 2026 月食')}${link('https://eclipse.gsfc.nasa.gov/OH/OH2027.html','NASA · 2027 月食')}</div><h3>天气要求</h3><p class="sub">天气要求是适宜观测的条件，不代表历史实况或未来预报。方位提示以香港为例，出发前请查看当地云量和能见度。</p><div class="source">${link(weatherPortal,'天文观测天气资讯')}${link('https://hk.space.museum/tc/web/spm/resources/observation-skills.html','香港太空馆 · 观测技巧')}</div><h3>观测建议</h3><p class="sub">香港参考时段依据年历、暮光和天体高度整理，不是观测站的实测记录。伴月采用 ${link(ae,'Astronomy Engine')} 每 15 分钟推算，筛选太阳低于地平线 8°、两星体高度超过 10°、最近角距约 5.5° 以内的相遇，列出间距不超过 6° 的近邻时段。流星雨日期按极大日或邻近观测夜列出，月光和光污染会影响可见数量。</p><h3>今日夜空与照片</h3><p class="sub">日历背景由 ${link(eso,'ESO / S. Brunier')} 全天照片（${license('by/4.0')}）按香港当晚 21:00 的银河方位选景、投影和调色。点击“今日夜空”可查看基于 ${link('https://github.com/ofrohn/d3-celestial','D3-Celestial')} 星表计算的全天星图。打开星图时会向 Open-Meteo 发送保留两位小数的经纬度以查询当前云量。未授权或定位失败时仅查询香港。浏览器按坐标缓存云量，30 分钟内复用。香港实景可查看${link('https://www.hko.gov.hk/tc/gts/astronomy/site_all.htm','香港天文台全天影像')}。</p><p class="note">历史照片按天象和日期逐项核对，拍摄地及当地日期见图片说明。香港时区与拍摄地可能不同。部分图片需联网从摄影者的展示页面载入，无法显示时可点开原始拍摄记录。未能核实当次实拍的条目不配图。</p>`)
 }
 $('#about').onclick=about
 document.addEventListener('click',ev=>{
@@ -945,6 +948,58 @@ const RAD=Math.PI/180,phi=22.31*RAD
 const starVec=([a,d])=>[Math.cos(d*RAD)*Math.cos(a*RAD),Math.cos(d*RAD)*Math.sin(a*RAD),Math.sin(d*RAD)]
 const stars=atlas.stars.map(([a,d,m,b,n])=>[starVec([a,d]),m,b,n])
 const links=atlas.lines.map(([name,a,d,rank,ar])=>[name,starVec([a,d]),rank,ar.map(seg=>seg.map(starVec))])
+const cloudTTL=30*60*1000, cloudRequests=new Map()
+function cloudAdvice(n){
+ if(n<20)return '晴朗 · 云量对观星基本无影响'
+ if(n>=70)return '阴天或多云 · 很遗憾，可能无法观测'
+ const mag=Math.round(5-(n-20)/15)
+ return (n<40?'少云 · 轻微影响':'多云 · 影响较大')+'，云隙中可尝试看比 '+mag+' 等更亮的天体'
+}
+function currentCloud(coords){
+ const lat=coords.latitude.toFixed(2),lon=coords.longitude.toFixed(2)
+ const key='astra:cloud:'+lat+','+lon
+ const valid=n=>Number.isFinite(n)&&n>=0&&n<=100
+ if(cloudRequests.has(key))return cloudRequests.get(key)
+ try{
+   const cached=JSON.parse(localStorage.getItem(key))
+   if(valid(cached?.cover)&&Number.isFinite(cached.at)&&cached.at<=Date.now()&&Date.now()-cached.at<cloudTTL)return Promise.resolve(cached)
+   if(cached)localStorage.removeItem(key)
+ }catch{}
+ const request=(async()=>{
+   const controller=new AbortController()
+   const timer=setTimeout(()=>controller.abort(),8000)
+   try{
+     const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+lat+'&longitude='+lon+'&current=cloud_cover',
+       {signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'})
+     if(!res.ok)return
+     const cover=(await res.json())?.current?.cloud_cover
+     if(!valid(cover))return
+     const entry={at:Date.now(),cover}
+     try{localStorage.setItem(key,JSON.stringify(entry))}catch{}
+     return entry
+   }finally{clearTimeout(timer)}
+ })().finally(()=>cloudRequests.delete(key))
+ cloudRequests.set(key,request)
+ return request
+}
+async function showCloud(site,row){
+ if(!row.isConnected||!row.closest('dialog')?.open)return
+ try{
+   const data=await currentCloud(site?.observer||{latitude:22.30,longitude:114.17})
+   if(!data||!row.isConnected||!row.closest('dialog')?.open)return
+   const {cover,at}=data
+   row.innerHTML='<span>当前'+(site?'当地':'香港')+'云量 <strong>'+cover+'%</strong></span><span>'+cloudAdvice(cover)+'</span>'+link('https://open-meteo.com/','Weather data by Open-Meteo.com')
+   row.hidden=false
+   const dialog=row.closest('dialog')
+   const refresh=setTimeout(()=>{
+     dialog.removeEventListener('close',stop)
+     row.hidden=true
+     showCloud(site,row)
+   },Math.max(1,at+cloudTTL-Date.now()))
+   function stop(){clearTimeout(refresh)}
+   dialog.addEventListener('close',stop,{once:true})
+ }catch{row.hidden=true}
+}
 function night(){
  const site=localTimes.skyLocation()
  const hourMs=3600000
@@ -970,6 +1025,7 @@ function night(){
    label=(latitude<0?'南纬 ':'北纬 ')+Math.abs(latitude).toFixed(2)+'° · '+(longitude<0?'西经 ':'东经 ')+Math.abs(longitude).toFixed(2)+'°'
  }
  box('今日夜空',`<div class="skytop"><span>${label}</span><span id="moment"></span></div>
+ <div class="skytop" id="cloudRow" role="status" hidden></div>
  <div class="starview"><div class="skyframe"><canvas id="wheel" width="1320" height="1320" role="img" aria-label="${site?"当地":"香港"}全天星图，北在上、东在左，中心为天顶"></canvas></div>
  <section class="side"><div class="spread"><h3>观测时间</h3><button class="toNow" id="toNow">${hour>=6&&hour<18?'回到 21:00':'回到此刻'}</button></div>
  <input id="slider" type="range" min="0" max="${duration}" step="1" value="${initialValue}" aria-label="从今天傍晚到明天清晨，按分钟调整">
@@ -979,10 +1035,11 @@ function night(){
  <div class="sub skyhint">中央为天顶，外圈为地平线。举过头顶，转动星图，让朝向与实际方位一致。</div>
  <div class="skyref">${link('https://www.hko.gov.hk/tc/gts/astronomy/site_all.htm',site?'香港天文台全天相机':'天文台全天相机')}<button class="info" id="skyHelp">星图说明</button></div>
  </section></div>`)
+ showCloud(site,$('#cloudRow'))
  let range=$('#slider'),draw=()=>skyAt(start+Number(range.value)*60000,site)
  range.oninput=draw;$('#linesOn').onchange=draw;$('#namesOn').onchange=draw
  $('#toNow').onclick=()=>{range.value=currentValue();draw()}
- $('#skyHelp').onclick=()=>{box('如何读这张星图',`<p class="note">${site?"星图按定位经纬度和当地时间计算，时区为 "+site.zone+"。":"星图按香港时间计算。"}仰望天空时东在左侧、西在右侧，圆心是头顶正上方。星点的大小表示相对亮度，线条用来辨认星座。拖动时间可查看 18:00 至次日 06:00 的星空。</p><h3>为什么相机里会出现白色圆盘？</h3><p class="note">全天相机用鱼眼镜头把整个天空投到圆形画面里，圆周是地平线。云层散射月光或城市灯光，可能让大范围的天空在曝光后呈白色。照片的亮度受到天气和相机设置影响。</p><h3>星图数据</h3><p class="note">恒星、星座连线和星名取自 ${link('https://github.com/ofrohn/d3-celestial','D3-Celestial')}。月亮和行星位置取自 ${link(ae,'Astronomy Engine')} ${site?"根据观测位置和所选时刻计算的地平位置。":"计算的香港星历，按时间插值。"}星图为近似位置，未模拟天气、地形和光污染。银河底图来自 ${link(eso,'ESO / S. Brunier')}。</p><div class="source"><button class="primary" id="backToMap">返回星图</button></div>`);$('#backToMap').onclick=night}
+ $('#skyHelp').onclick=()=>{box('如何读这张星图',`<p class="note">${site?"星图按定位经纬度和当地时间计算，时区为 "+site.zone+"。":"星图按香港时间计算。"}仰望天空时东在左侧、西在右侧，圆心是头顶正上方。星点的大小表示相对亮度，线条用来辨认星座。拖动时间可查看 18:00 至次日 06:00 的星空。</p><h3>当前云量</h3><p class="note">云量是 Open-Meteo 估算的当前天空覆盖比例，不随星图时间轴变化。星等数字越小，天体越亮。提示仅供夜间选星参考，云层厚度、月光与光污染都会影响实际能见度。</p><h3>为什么相机里会出现白色圆盘？</h3><p class="note">全天相机用鱼眼镜头把整个天空投到圆形画面里，圆周是地平线。云层散射月光或城市灯光，可能让大范围的天空在曝光后呈白色。照片的亮度受到天气和相机设置影响。</p><h3>星图数据</h3><p class="note">恒星、星座连线和星名取自 ${link('https://github.com/ofrohn/d3-celestial','D3-Celestial')}。月亮和行星位置取自 ${link(ae,'Astronomy Engine')} ${site?"根据观测位置和所选时刻计算的地平位置。":"计算的香港星历，按时间插值。"}星图为近似位置，未模拟天气、地形和光污染。银河底图来自 ${link(eso,'ESO / S. Brunier')}。</p><div class="source"><button class="primary" id="backToMap">返回星图</button></div>`);$('#backToMap').onclick=night}
  draw()
 }
 function skyAt(ms,site){
@@ -1149,7 +1206,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
 <dialog id="locationChoice" aria-labelledby="askTitle" aria-describedby="askNote">
 <svg aria-hidden="true" width="38" height="38" viewBox="0 0 40 40" stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="20" cy="20" r="14"/><path d="M20 1v9m0 20v9M1 20h9m20 0h9M20 11q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z" fill="currentColor"/></svg>
 <h2 id="askTitle">我们申请读取您的位置信息。</h2>
-<p id="askNote" role="status">位置仅在本机用于计算当地观测时间。选择“否”将使用香港参考时段。</p>
+<p id="askNote" role="status">我们用您的位置计算观测时间。为查询云量，大致经纬度会发送给 Open-Meteo。打开「今日夜空」时才会查询，坐标保留两位小数。选择“否”或定位失败时，使用香港的时间和云量。</p>
 <div class="choiceRow"><button id="acceptLocation">是</button><button id="declineLocation" autofocus>否</button></div>
 </dialog>
 <script>
@@ -1169,7 +1226,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
    if(!pending)return
    pending=false
    document.getElementById('askTitle').textContent='已使用香港参考时段'
-   note.textContent='未能获取当前位置。您可以继续浏览天象日历。'
+   note.textContent='定位未成功，将使用香港参考时段和香港云量。'
    no.textContent='继续'
    no.focus()
  }
@@ -1183,14 +1240,16 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})
      navigator.geolocation.getCurrentPosition(position=>{
        if(!pending)return
        try{
-         localTimes.locate(position.coords)
+         const {latitude,longitude}=position.coords
+         if(!Number.isFinite(latitude)||!Number.isFinite(longitude)||Math.abs(latitude)>90||Math.abs(longitude)>180)return fallback()
+         localTimes.locate({latitude:+latitude.toFixed(2),longitude:+longitude.toFixed(2)})
          const title=document.querySelector('#dlg article.card h2')?.textContent
          const date=document.querySelector('#dlg article.card .meta')?.textContent.match(/\d{4}\.\d{2}\.\d{2}/)?.[0].replaceAll('.','-')
          const active=data.find(e=>e.title===title&&e.date===date)
          finish()
          if(active)card(active)
        }catch{fallback()}
-     },fallback,{timeout:12000,maximumAge:300000,enableHighAccuracy:false})
+     },fallback,{timeout:10000,maximumAge:300000,enableHighAccuracy:false})
    }catch{fallback()}
  }
  const archiveLink = data.some(e => e.archived && (location.hash === '#' + e.date + '-' + encodeURIComponent(e.title) || e.previous && location.hash === '#' + encodeURI(e.previous)))
