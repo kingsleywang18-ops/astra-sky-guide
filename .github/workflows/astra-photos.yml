@@ -1,0 +1,45 @@
+name: Astra daily photos
+on:
+  schedule:
+    - cron: '15 16 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/astra-photos.yml', '.github/photos_daily.py']
+
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: astra-daily-photos
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check dated and openly licensed photos
+        run: python3 .github/photos_daily.py
+      - name: Commit only new card photos
+        id: save
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html
+          git commit -m "Add dated event photographs"
+          gh auth setup-git
+          git push origin HEAD:main
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Rebuild the branch-based Pages site
+        if: steps.save.outputs.changed == 'yes' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
