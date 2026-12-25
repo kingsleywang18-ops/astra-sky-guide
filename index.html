@@ -770,6 +770,15 @@ const timeHK=()=>new Date(Date.now()+8*3600000),iso=d=>d.toISOString().slice(0,1
 let today=iso(timeHK()),inside=today>='2026-01-01'&&today<='2027-12-31',cur=inside?today:today<'2026'?'2026-01':'2027-12',y=+cur.slice(0,4),m=+cur.slice(5,7),annual=false,mode='calendar',chosen=new Set(kinds),statusFilter=0
 const isPast=e=>{if(e.archived)return true;let a=e.time.match(/(\d\d):(\d\d)/g),z=a[1]||a[0];return Date.parse(e.date+'T'+z+':00+08:00')+(e.time.includes('次日')?86400000:0)<Date.now()}
 const statusName=e=>states[isPast(e)?1:2]
+const eventPhotos={"2025-03-14月全食":{"author":"Felipe Fuentes Pereira","desc":"2025-03-14 · El Ojo Carmesí de la Noche Cósmica.jpg","license":"by/4.0","remote":"https://upload.wikimedia.org/wikipedia/commons/6/65/El_Ojo_Carmes%C3%AD_de_la_Noche_C%C3%B3smica.jpg","tight":1,"url":"https://commons.wikimedia.org/wiki/File:El_Ojo_Carmes%C3%AD_de_la_Noche_C%C3%B3smica.jpg"}}
+for(const e of data){
+ const key=e.date+e.title, p=eventPhotos[key]
+ if(p&&!e.photo){
+   credits[key]=p
+   pic[key]=p.remote
+   e.photo=key
+ }
+}
 data.forEach((e,i)=>e.id=i)
 const tiny=e=>ico(e.kind)
 const dot=k=>`<i class="dot ${k}"></i>`
@@ -893,7 +902,16 @@ function guideFor(e){
  return {point,weather}
 }
 function card(e){
- if(e.archived)return archiveCard(e)
+ if(e.archived){
+   archiveCard(e)
+   if(e.photo&&credits[e.photo]){
+     const panel=$('#dlg .card')
+     panel.classList.add('past')
+     panel.insertAdjacentHTML('afterbegin','<div class="art realphoto tight"><button id="enlarge" aria-label="放大观测照片">'+verifiedPicture(e)+'</button></div>'+sourceText(e))
+     $('#enlarge').onclick=()=>enlarge(e)
+   }
+   return
+ }
  let past=isPast(e),yy=e.date.slice(0,4),mm=e.date.slice(5,7),src=e.kind==='moon'?`https://www.hko.gov.hk/tc/gts/astron${yy}/files/${yy}cal${mm}.pdf`:hko(yy)+(e.kind==='eclipse'?'#page=27':'#page=29')
  let ref=e.special==='imo'?link(imo,'国际流星组织'):e.special==='taipei'?link(taipei,'台北市立天文馆'):e.kind==='pair'?link(ae,'伴月位置推算'):link(src,'香港天文台 · '+yy)
  if(e.title==='年度最大满月')ref+=link(taipei,'台北市立天文馆')
